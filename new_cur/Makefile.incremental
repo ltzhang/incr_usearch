@@ -1,0 +1,40 @@
+# Makefile for Incremental Index Test
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -I.
+LDFLAGS = -pthread
+
+# Source files
+INCREMENTAL_SOURCES = test_incremental.cpp
+INCREMENTAL_TARGET = test_incremental
+
+CONSISTENCY_SOURCES = test_consistency.cpp
+CONSISTENCY_TARGET = test_consistency
+
+# Default target
+all: $(INCREMENTAL_TARGET) $(CONSISTENCY_TARGET)
+
+# Compile incremental index test
+$(INCREMENTAL_TARGET): $(INCREMENTAL_SOURCES)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+
+# Compile consistency test
+$(CONSISTENCY_TARGET): $(CONSISTENCY_SOURCES)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+
+# Clean
+clean:
+	rm -f $(INCREMENTAL_TARGET) $(CONSISTENCY_TARGET)
+	rm -rf test_incremental/
+	rm -rf incremental_index_test/
+	rm -rf consistency_test/
+
+# Test
+test: $(INCREMENTAL_TARGET)
+	./$(INCREMENTAL_TARGET)
+
+# Test consistency
+test-consistency: $(CONSISTENCY_TARGET)
+	./$(CONSISTENCY_TARGET)
+
+# Phony targets
+.PHONY: all clean test test-consistency
